@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinematic Scroll Hero</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <div class="progress-bar"></div>
+
+  <section class="hero">
+    <!-- Layer 1: Tunnel background -->
+    <div class="hero-bg"></div>
+
+    <!-- Layer 2: cinematic overlays -->
+    <div class="hero-overlay"></div>
+    <div class="hero-glow"></div>
+
+    <!-- Layer 3: particles -->
+    <div class="hero-particles">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+      <span class="particle p4"></span>
+      <span class="particle p5"></span>
+      <span class="particle p6"></span>
+      <span class="particle p7"></span>
+      <span class="particle p8"></span>
+    </div>
+
+    <!-- Layer 4: car -->
+    <div class="hero-car-wrap">
+      <img class="hero-car" src="../assets/hero-object.png" alt="Futuristic Neon Sports Car" />
+    </div>
+
+    <!-- Layer 5: content -->
+    <div class="hero-content">
+      <h1 class="headline" aria-label="DRIVE THE FUTURE">
+        <span>D</span>
+        <span>R</span>
+        <span>I</span>
+        <span>V</span>
+        <span>E</span>
+        <span class="space"></span>
+        <span>T</span>
+        <span>H</span>
+        <span>E</span>
+        <span class="space"></span>
+        <span>F</span>
+        <span>U</span>
+        <span>T</span>
+        <span>U</span>
+        <span>R</span>
+        <span>E</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Cinematic interfaces, premium motion, and futuristic digital experiences engineered for impact.
+      </p>
+    </div>
+
+    <!-- Layer 6: stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <h3 data-count="98">98%</h3>
+        <p>CLIENT SATISFACTION</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 data-count="150">150+</h3>
+        <p>PROJECTS SHIPPED</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 data-count="40">40+</h3>
+        <p>GLOBAL PARTNERS</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 data-count="12">12</h3>
+        <p>YEARS OF INNOVATION</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 data-count="5">5M+</h3>
+        <p>USERS IMPACTED</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="after-section">
+    <div class="after-inner">
+      <p>Scroll to feel the cinematic depth and motion design.</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

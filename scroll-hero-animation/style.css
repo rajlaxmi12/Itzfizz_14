@@ -1,0 +1,375 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #04070d;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.08);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  --cyan-glow: rgba(0, 210, 255, 0.26);
+  --blue-glow: rgba(0, 120, 255, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  z-index: 200;
+  background: linear-gradient(90deg, #6fe7ff, #5aa8ff, #7a5cff);
+  box-shadow: 0 0 16px rgba(96, 214, 255, 0.8);
+  transform-origin: left center;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  height: 140vh;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background: radial-gradient(circle at 50% 40%, rgba(16, 27, 49, 0.35), transparent 45%), #03060c;
+}
+
+/* ===== LAYER 1: BACKGROUND ===== */
+.hero-bg,
+.hero-overlay,
+.hero-glow,
+.hero-particles,
+.hero-car-wrap,
+.hero-content,
+.stats {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-bg {
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(81, 183, 255, 0.08), transparent 30%),
+    url("../assets/background.jpg") center center / cover no-repeat;
+  transform: scale(1.06);
+  will-change: transform, background-position;
+  filter: saturate(1.12) contrast(1.08) brightness(0.72);
+}
+
+/* dark contrast layer for text readability */
+.hero-overlay {
+  z-index: 2;
+  background:
+    linear-gradient(to bottom, rgba(2, 4, 10, 0.28) 0%, rgba(2, 4, 10, 0.44) 28%, rgba(2, 4, 10, 0.52) 100%),
+    radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.48) 72%);
+  pointer-events: none;
+}
+
+/* moving cinematic light */
+.hero-glow {
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 58%, rgba(0, 196, 255, 0.16), transparent 24%),
+    radial-gradient(circle at 22% 30%, rgba(93, 139, 255, 0.10), transparent 22%),
+    radial-gradient(circle at 78% 36%, rgba(0, 231, 255, 0.08), transparent 22%);
+  mix-blend-mode: screen;
+  opacity: 0.95;
+  will-change: transform, opacity;
+}
+
+/* ===== LAYER 3: PARTICLES ===== */
+.hero-particles {
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  display: block;
+  width: 2px;
+  height: 120px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(92, 227, 255, 0.85), rgba(255, 255, 255, 0));
+  box-shadow: 0 0 14px rgba(96, 227, 255, 0.65);
+  opacity: 0.22;
+  transform: rotate(16deg);
+  will-change: transform, opacity;
+}
+
+.p1 { top: 18%; left: 12%; }
+.p2 { top: 30%; left: 22%; height: 90px; }
+.p3 { top: 10%; right: 18%; }
+.p4 { top: 34%; right: 11%; height: 150px; }
+.p5 { bottom: 22%; left: 18%; height: 85px; }
+.p6 { bottom: 28%; right: 24%; height: 110px; }
+.p7 { top: 48%; left: 8%; height: 140px; }
+.p8 { top: 54%; right: 8%; height: 130px; }
+
+/* ===== LAYER 4: CAR ===== */
+.hero-car-wrap {
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-car {
+  width: min(72vw, 920px);
+  max-width: 920px;
+  min-width: 300px;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 24px 50px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 32px rgba(64, 210, 255, 0.22));
+  transform: translateY(4vh) scale(0.96);
+  will-change: transform, opacity;
+}
+
+/* ===== LAYER 5: CONTENT ===== */
+.hero-content {
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inset: 0;
+  text-align: center;
+  padding: 12vh 6vw 24vh;
+  pointer-events: none;
+}
+
+.headline {
+  position: relative;
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 7vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-align: center;
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.22),
+    0 0 22px rgba(145, 226, 255, 0.20),
+    0 10px 40px rgba(0, 0, 0, 0.45);
+  margin-bottom: 1.3rem;
+  transform: translateY(-6vh);
+  will-change: transform, opacity;
+}
+
+.headline span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.headline .space {
+  width: 0.45em;
+}
+
+.hero-subtitle {
+  max-width: 760px;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  transform: translateY(-5vh);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ===== LAYER 6: STATS ===== */
+.stats {
+  z-index: 7;
+  inset: auto 0 4vh 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
+  gap: 1rem;
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.stat-card {
+  position: relative;
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.05)),
+    rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transform: translateY(34px);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.06) 35%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(117, 220, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 18px 48px rgba(0, 0, 0, 0.28),
+    0 0 24px rgba(91, 208, 255, 0.12);
+}
+
+.stat-card:hover::before {
+  transform: translateX(120%);
+}
+
+.stat-card h3 {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+  margin-bottom: 0.45rem;
+  text-shadow: 0 0 18px rgba(108, 220, 255, 0.16);
+}
+
+.stat-card p {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* extra section to make scroll effect feel real */
+.after-section {
+  min-height: 120vh;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 153, 255, 0.06), transparent 24%),
+    linear-gradient(180deg, #050912, #02050a 55%, #010308);
+}
+
+.after-inner {
+  width: min(1100px, 90vw);
+  margin: 0 auto;
+  padding: 20vh 0;
+}
+
+.after-inner p {
+  font-size: clamp(1.2rem, 3vw, 2.5rem);
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* responsive */
+@media (max-width: 1200px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    bottom: 3vh;
+  }
+
+  .hero {
+    height: 145vh;
+  }
+
+  .hero-car {
+    width: min(78vw, 760px);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    height: 155vh;
+  }
+
+  .hero-content {
+    padding: 12vh 7vw 34vh;
+  }
+
+  .headline {
+    font-size: clamp(2.3rem, 11vw, 4.2rem);
+    letter-spacing: 0.14em;
+    max-width: 10ch;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    max-width: 92%;
+  }
+
+  .hero-car {
+    width: min(92vw, 580px);
+    transform: translateY(7vh) scale(0.96);
+  }
+
+  .stats {
+    width: min(94vw, 94vw);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    bottom: 2.2vh;
+  }
+
+  .stat-card {
+    border-radius: 18px;
+    padding: 0.95rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    height: 165vh;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    width: 90vw;
+    bottom: 2vh;
+  }
+
+  .headline {
+    letter-spacing: 0.12em;
+  }
+
+  .hero-content {
+    padding-bottom: 48vh;
+  }
+
+  .hero-car {
+    width: 95vw;
+  }
+}
