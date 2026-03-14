@@ -100,7 +100,6 @@ const heroScrollTl = gsap.timeline({
   }
 });
 
-/* tunnel motion / forward depth */
 heroScrollTl
   .to(".hero-bg", {
     scale: 1.22,
@@ -148,7 +147,6 @@ heroScrollTl
     ease: "none"
   }, 0);
 
-/* stat cards subtle independent parallax */
 gsap.utils.toArray(".stat-card").forEach((card, i) => {
   gsap.to(card, {
     y: -20 - i * 5,
@@ -161,7 +159,6 @@ gsap.utils.toArray(".stat-card").forEach((card, i) => {
   });
 });
 
-/* optional count-up once visible */
 gsap.utils.toArray(".stat-card h3").forEach((el) => {
   const raw = el.textContent.trim();
 

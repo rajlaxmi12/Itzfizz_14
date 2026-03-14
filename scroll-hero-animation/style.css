@@ -51,7 +51,6 @@ body {
   background: radial-gradient(circle at 50% 40%, rgba(16, 27, 49, 0.35), transparent 45%), #03060c;
 }
 
-/* ===== LAYER 1: BACKGROUND ===== */
 .hero-bg,
 .hero-overlay,
 .hero-glow,
@@ -67,13 +66,12 @@ body {
   z-index: 1;
   background:
     radial-gradient(circle at 50% 50%, rgba(81, 183, 255, 0.08), transparent 30%),
-    url("../assets/background.jpg") center center / cover no-repeat;
+    url("assets/background.jpg") center center / cover no-repeat;
   transform: scale(1.06);
   will-change: transform, background-position;
   filter: saturate(1.12) contrast(1.08) brightness(0.72);
 }
 
-/* dark contrast layer for text readability */
 .hero-overlay {
   z-index: 2;
   background:
@@ -82,7 +80,6 @@ body {
   pointer-events: none;
 }
 
-/* moving cinematic light */
 .hero-glow {
   z-index: 3;
   pointer-events: none;
@@ -95,7 +92,6 @@ body {
   will-change: transform, opacity;
 }
 
-/* ===== LAYER 3: PARTICLES ===== */
 .hero-particles {
   z-index: 4;
   pointer-events: none;
@@ -124,7 +120,6 @@ body {
 .p7 { top: 48%; left: 8%; height: 140px; }
 .p8 { top: 54%; right: 8%; height: 130px; }
 
-/* ===== LAYER 4: CAR ===== */
 .hero-car-wrap {
   z-index: 5;
   display: flex;
@@ -145,7 +140,6 @@ body {
   will-change: transform, opacity;
 }
 
-/* ===== LAYER 5: CONTENT ===== */
 .hero-content {
   z-index: 6;
   display: flex;
@@ -200,7 +194,6 @@ body {
   will-change: transform, opacity;
 }
 
-/* ===== LAYER 6: STATS ===== */
 .stats {
   z-index: 7;
   inset: auto 0 4vh 0;
@@ -273,7 +266,6 @@ body {
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* extra section to make scroll effect feel real */
 .after-section {
   min-height: 120vh;
   background:
@@ -294,7 +286,6 @@ body {
   text-transform: uppercase;
 }
 
-/* responsive */
 @media (max-width: 1200px) {
   .stats {
     grid-template-columns: repeat(3, 1fr);
